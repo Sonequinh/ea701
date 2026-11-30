@@ -107,7 +107,7 @@ void comandos(void)
             
             default:
 
-                  uart_EnviarMensagem("FAAAAAAAAAAH\n")
+                  uart_EnviarMensagem("Comando invalido\n")
                   break;
       }
 }

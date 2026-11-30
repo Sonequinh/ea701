@@ -47,7 +47,8 @@ void uart_EnviarMensagem(const char* mensagem)
 }
 
 // Verifica se tem uma nova mensagem para enviar
-uint8_t uart_TemMensagemNova(void) {
+uint8_t uart_TemMensagemNova(void) 
+{
       return interrompeu;
 }
 
