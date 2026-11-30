@@ -6,7 +6,6 @@ Maria Clara Martinez    281315
 #include "uart.h"
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <string.h>
 
 // Ponteiros de registradores: USART
 static volatile unsigned char *p_UDR0	= (unsigned char *) 0xC6;
@@ -17,6 +16,7 @@ static volatile unsigned char *p_UCSR0B = (unsigned char *) 0xC1;
 static volatile unsigned char *p_UCSR0C = (unsigned char *) 0xC2;
 
 // Variáveis globais do módulo UART
+char char_recebido;
 static volatile char tx_buffer[32];
 static volatile uint8_t tx_posicao = 0;
 
