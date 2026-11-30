@@ -58,12 +58,12 @@ void configuracoes_inicias()
         7) Baud rate igual a 19.200 bps.
     */
 
-    *p_UBRR0H = 0;
+    *p_UBRR0H = 0; 
     *p_UBRR0L = 51;
 
     *p_UCSR0A = 0x20;
-    *p_UCSR0B = 0xD8; 
-    *p_UCSR0C = 0x06;
+    *p_UCSR0B = 0xD8; //0b11011000
+    *p_UCSR0C = 0x06; //0b00000110
 
     // LEDS
     // Vermelho PINO 12 -> PB4
