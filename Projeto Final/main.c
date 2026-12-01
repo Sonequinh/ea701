@@ -7,7 +7,6 @@ Maria Clara Martinez    281315
 
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <util/delay.h>
 #include "uart.h"
 #include "motores.h"
 #include "pwm.h"
@@ -21,14 +20,13 @@ void inicializar_led(void)
 
 }
 
-void inicializar_canais
-
 void inicializar(void)
 {
       cli();
       inicializar_uart();
       inicializar_led();
       inicializar_pwm();
+      inicializar_motores();
       sei();
 }
 
@@ -72,13 +70,13 @@ void comandos(void)
 
             case 'd':   // (A1, A2, A3, A4) = (1, 0, 1, 0)
                   
-                  motores_Comando(1, 0, 1, 0);
+                  motores_Girar(1, 0, 1, 0);
                   uart_EnviarMensagem("HORARIO\n");   // Direita
                   break;
 
             case 'q':   // (A1, A2, A3, A4) = (0, 0, 0, 0)
                   
-                  motores_Comando(0, 0, 0, 0)
+                  motores_Girar(0, 0, 0, 0);
                   uart_EnviarMensagem("PARADO\n");
                   break;
 
@@ -107,7 +105,7 @@ void comandos(void)
             
             default:
 
-                  uart_EnviarMensagem("Comando invalido\n")
+                  uart_EnviarMensagem("Comando invalido\n");
                   break;
       }
 }

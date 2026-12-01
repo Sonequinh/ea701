@@ -9,9 +9,16 @@ Maria Clara Martinez    281315
 volatile uint8_t obstaculo = 0;
 
 // timer 1
-uint8_t distancia_Obstaculo(void)
+
+void inicializar_distancia(void)
 {
       
-      return
+}
+
+// Devolve a distancia até o obstaculo
+int distancia_Obstaculo(void)
+{
+
+      return distancia;
 }
 
