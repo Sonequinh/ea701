@@ -1,0 +1,11 @@
+Etapas:
+    1) Ler o potenciometro;
+        como? -> ler A0 -> ler PIN
+    2) Pegar o valor lido e traduzir pro PWM
+        ->
+    3) Ajustar a luminosidade do LED
+    4) Enviar o valor do potenciometro terminal A0 para USART
+
+PWM:    
+    \-> Fast PWM: f_pwm = (f_clock / N * (TOP + 1))
+    \->
