@@ -66,7 +66,6 @@ void motores_Girar(uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4)
       contador_giro = 50;  // Inicia a contagem de 50ms
 }
 
-
 uint8_t motores_Tick1ms(void)
 {
       if (flag_1ms)

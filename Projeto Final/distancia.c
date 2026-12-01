@@ -20,11 +20,9 @@ static volatile unsigned char  *p_EIMSK  = (unsigned char *)  0x3D;
 // Ponteiros de registradores: Timer1 (16 bits)
 static volatile unsigned char  *p_TCCR1A = (unsigned char *)  0x80;
 static volatile unsigned char  *p_TCCR1B = (unsigned char *)  0x81;
-static volatile unsigned short *p_TCNT1  = (unsigned short *) 0x84;     // 2 bytes
-static volatile unsigned short *p_ICR1   = (unsigned short *) 0x86;     // 2 bytes
-static volatile unsigned short *p_OCR1A  = (unsigned short *) 0x88;     // 2 bytes
+static volatile unsigned short *p_TCNT1  = (unsigned short *) 0x84;     // 2 bytes: TCNT1H + TCNT1L
+static volatile unsigned short *p_OCR1A  = (unsigned short *) 0x88;     // 2 bytes: OCR1AH + OCR1AL
 static volatile unsigned char  *p_TIMSK1 = (unsigned char *)  0x6F;
-static volatile unsigned char  *p_TIFR1  = (unsigned char *)  0x36;
 
 // Variáveis Globais
 static volatile uint16_t pulso_inicio= 0;
