@@ -12,13 +12,20 @@ Maria Clara Martinez    281315
 #include "pwm.h"
 #include "distancia.h"
 
+// Ponteiros de registradores: LED
+// motores.c usa a porta c tambem 
+static volatile unsigned char *p_DDRC_led  = (unsigned char *) 0x27;
+static volatile unsigned char *p_PORTC_led = (unsigned char *) 0x28;
+
 // Variaveis globais
+uint16_t contador_led = 0;
 const char *mensagem_atual = "PARADO\n"; // Começa parado
 char digitos[4];
 
 void inicializar_led(void)
 {
-
+      *p_DDRC_led  |=  (1 << 5); // A5 (PC5): saída
+      *p_PORTC_led &= ~(1 << 5); // Começa apagado
 }
 
 void inicializar(void)
@@ -48,6 +55,11 @@ void num2ascii(unsigned int valor)
 	digitos[1] = dezena;
 	digitos[2] = unidade;
       digitos[3] = '\0' // termina a string
+}
+
+void atualizar_led(uint16_t distancia)
+{
+
 }
 
 void comandos(void)

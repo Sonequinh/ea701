@@ -22,6 +22,7 @@ static volatile unsigned char *p_TIMSK0 = (unsigned char *) 0x6E;
 static volatile uint8_t  contador_giro = 0;
 static volatile uint16_t contador_1s = 0;
 static volatile uint8_t  flag_1s = 0;
+static volatile uint8_t flag_1ms = 0;
 
 void inicializar_motores(void)
 {
@@ -65,6 +66,17 @@ void motores_Girar(uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4)
       contador_giro = 50;  // Inicia a contagem de 50ms
 }
 
+
+uint8_t motores_Tick1ms(void)
+{
+      if (flag_1ms)
+      {
+            flag_1ms = 0;
+            return 1;
+      }
+      return 0;
+}
+
 uint8_t motores_TimerFLag (void)
 {
       return flag_1s;
@@ -78,6 +90,9 @@ void motores_TimerReset(void)
 
 ISR(TIMER0_COMPA_vect)
 {
+      // A cada tick/chamada a flag é marcada
+      flag_1ms = 1;
+
       // Controle do giro de 1ms
       if (contador_giro > 0)
       {
@@ -96,4 +111,6 @@ ISR(TIMER0_COMPA_vect)
             contador_1s = 0;  // Zera o contador
             flag_1s = 1;      // Flag avisando que passou de 1s
       }
+
+
 }

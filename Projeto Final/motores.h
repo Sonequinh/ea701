@@ -17,6 +17,9 @@ void motores_Comando(uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4);
 // Aciona o giro por 50 ms e para automaticamente
 void motores_Girar(uint8_t a1, uint8_t a2, uint8_t a3, uint8_t a4);
 
+// Controle de chamadas a cada 1ms
+uint8_t motores_Tick1ms(void);
+
 // Retorna 1 se o período de 1 segundo foi atingido, 0 caso contrário
 uint8_t motores_TimerFLag(void);
 
